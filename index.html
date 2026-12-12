@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ULTRON AI Media &amp; Voice Studio</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: rgba(15, 23, 42, 0.82);
+    --border: rgba(56, 189, 248, 0.22);
+    --accent: #38bdf8;
+    --accent2: #a855f7;
+    --accent3: #f59e0b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 15% 15%, rgba(56,189,248,0.14), transparent 40%),
+                radial-gradient(circle at 85% 20%, rgba(168,85,247,0.16), transparent 45%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 22px;
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 20px; border-radius: 16px;
+    background: var(--panel); border: 1px solid var(--border);
+    backdrop-filter: blur(14px); margin-bottom: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .dot {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    box-shadow: 0 0 14px var(--accent);
+  }
+  .brand h1 { font-size: 18px; letter-spacing: 0.4px; }
+  .brand span { font-size: 12px; color: var(--muted); display: block; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid rgba(168,85,247,0.38); background: rgba(168,85,247,0.12); color: #e9d5ff;
+  }
+  .badge.cyan { border-color: rgba(56,189,248,0.4); background: rgba(56,189,248,0.12); color: #bae6fd; }
+  .badge.amber { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); color: #fde68a; }
+  .grid { display: grid; grid-template-columns: 350px 1fr 310px; gap: 18px; align-items: start; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 16px; padding: 18px; backdrop-filter: blur(12px);
+  }
+  .card h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.9px; color: var(--accent); margin-bottom: 14px; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid rgba(148,163,184,0.22); background: rgba(2,6,23,0.72);
+    color: var(--text); font-size: 13px; outline: none;
+  }
+  input:focus, select:focus { border-color: var(--accent); }
+  .btn {
+    width: 100%; margin-top: 14px; padding: 11px 14px; border: none; border-radius: 12px;
+    font-weight: 700; font-size: 13px; cursor: pointer; color: #020617;
+    background: linear-gradient(135deg, var(--accent), #818cf8);
+    box-shadow: 0 8px 24px rgba(56,189,248,0.28);
+  }
+  .btn.sec {
+    width: auto; margin-top: 0; padding: 7px 12px; font-size: 12px;
+    color: var(--text); background: rgba(30,41,59,0.9); border: 1px solid var(--border); box-shadow: none;
+  }
+  .timeline { display: flex; flex-direction: column; gap: 10px; }
+  .scene {
+    padding: 12px 14px; border-radius: 12px;
+    background: rgba(2,6,23,0.62); border: 1px solid rgba(148,163,184,0.16);
+  }
+  .scene-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--accent3); font-weight: 700; margin-bottom: 5px; }
+  .scene p { font-size: 13px; line-height: 1.5; }
+  .codebox {
+    margin-top: 12px; padding: 12px; border-radius: 10px;
+    background: #020617; border: 1px solid rgba(56,189,248,0.18);
+    font-family: Consolas, monospace; font-size: 11.5px; color: #bae6fd;
+    white-space: pre-wrap; word-break: break-all; max-height: 170px; overflow: auto;
+  }
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; }
+  .phone {
+    width: 270px; height: 480px; border-radius: 28px; padding: 8px;
+    background: linear-gradient(160deg, rgba(56,189,248,0.4), rgba(168,85,247,0.4));
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  canvas { width: 100%; height: 100%; border-radius: 22px; display: block; background: #090d1a; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  @media (max-width: 1050px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>ULTRON AI Media &amp; Voice Studio</h1>
+        <span>Automated 9:16 Video · ElevenLabs Multilingual v2 · Whisper SRT · FFmpeg NVENC</span>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge cyan">100% Faceless Pipeline</span>
+      <span class="badge">DE / EN / AR</span>
+      <span class="badge amber">GPU NVENC Ready</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- CONTROLS -->
+    <section class="card">
+      <h2>1. Production Config</h2>
+      <label for="topic">Video Topic / Hook</label>
+      <input id="topic" value="KI-Automatisierung mit n8n &amp; Ollama" />
+
+      <label for="language">Language (DE / EN / AR)</label>
+      <select id="language">
+        <option value="DE" selected>Deutsch (DE)</option>
+        <option value="EN">English (EN)</option>
+        <option value="AR">العربية (AR)</option>
+      </select>
+
+      <label for="style">Visual Style</label>
+      <select id="style">
+        <option value="2D Cartoon">2D Cartoon Animation (HTML5 Canvas)</option>
+        <option value="Tech Explainer">Cyber Tech Explainer</option>
+        <option value="Product Reel">B2B Product Showcase Reel</option>
+      </select>
+
+      <label for="voice">ElevenLabs Voice Profile</label>
+      <select id="voice">
+        <option>ElevenLabs Multilingual v2 — Narrator</option>
+        <option>ElevenLabs — Energetic Cartoon Host</option>
+        <option>ElevenLabs — German Corporate Voice</option>
+      </select>
+
+      <label for="duration">Duration (Seconds)</label>
+      <select id="duration">
+        <option value="30">30s Viral Short</option>
+        <option value="45" selected>45s Story Reel</option>
+        <option value="60">60s Full Episode</option>
+      </select>
+
+      <label for="resolution">Output Resolution</label>
+      <select id="resolution">
+        <option>1080x1920 (9:16 Full HD)</option>
+        <option>2160x3840 (9:16 4K NVENC)</option>
+      </select>
+
+      <button class="btn" onclick="generate()">Generate Video &amp; Voice Pipeline</button>
+    </section>
+
+    <!-- STORYBOARD & PIPELINE -->
+    <section class="card">
+      <h2>2. Scene Storyboard &amp; Pipeline Artifacts</h2>
+      <div id="timeline" class="timeline"></div>
+
+      <div class="actions">
+        <button class="btn sec" onclick="downloadSrt()">Download Whisper .SRT</button>
+        <button class="btn sec" onclick="downloadJson()">Export Pipeline JSON</button>
+      </div>
+
+      <label>ElevenLabs TTS API Payload</label>
+      <div id="ttsBox" class="codebox"></div>
+
+      <label>FFmpeg GPU (NVENC) Render Command</label>
+      <div id="ffmpegBox" class="codebox"></div>
+    </section>
+
+    <!-- LIVE 9:16 CANVAS PREVIEW -->
+    <section class="card phone-wrap">
+      <h2 style="align-self:flex-start;">3. Live 9:16 Canvas Preview</h2>
+      <div class="phone">
+        <canvas id="previewCanvas" width="540" height="960"></canvas>
+      </div>
+      <div class="actions">
+        <button class="btn sec" onclick="playPreview()">Play Preview</button>
+        <button class="btn sec" onclick="speakPreview()">Voice Preview</button>
+      </div>
+    </section>
+  </main>
+
+<script>
+  let currentData = null;
+  let animFrame = null;
+  let playStart = 0;
+
+  async function generate() {
+    const res = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topic: document.getElementById("topic").value,
+        language: document.getElementById("language").value,
+        style: document.getElementById("style").value,
+        voice_profile: document.getElementById("voice").value,
+        duration_sec: Number(document.getElementById("duration").value),
+        resolution: document.getElementById("resolution").value
+      })
+    });
+    currentData = await res.json();
+    renderUI(currentData);
+    playPreview();
+  }
+
+  function renderUI(data) {
+    const dir = data.meta.language === "AR" ? "rtl" : "ltr";
+    document.getElementById("timeline").innerHTML = data.scenes.map(s => `
+      <div class="scene" dir="${dir}">
+        <div class="scene-head"><span>${s.label}</span><span>${s.start_sec}s → ${s.end_sec}s</span></div>
+        <p>${s.narration}</p>
+      </div>
+    `).join("");
+    document.getElementById("ttsBox").textContent = JSON.stringify(data.elevenlabs_payload, null, 2);
+    document.getElementById("ffmpegBox").textContent = data.ffmpeg_nvenc_command;
+  }
+
+  function wrapText(ctx, text, x, y, maxW, lineH) {
+    const words = text.split(" ");
+    let line = "";
+    let cy = y;
+    for (const w of words) {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, cy);
+        line = w;
+        cy += lineH;
+      } else {
+        line = test;
+      }
+    }
+    if (line) ctx.fillText(line, x, cy);
+  }
+
+  function drawFrame(now) {
+    if (!currentData) return;
+    const canvas = document.getElementById("previewCanvas");
+    const ctx = canvas.getContext("2d");
+    const elapsed = ((now - playStart) / 1000) % 12;
+    const idx = Math.min(currentData.scenes.length - 1, Math.floor((elapsed / 12) * currentData.scenes.length));
+    const scene = currentData.scenes[idx];
+
+    const grad = ctx.createLinearGradient(0, 0, 540, 960);
+    grad.addColorStop(0, "#0b1120");
+    grad.addColorStop(0.55, "#1e1b4b");
+    grad.addColorStop(1, "#0f172a");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 540, 960);
+
+    // Animated neon orb
+    const cx = 270 + Math.sin(elapsed * 2) * 36;
+    const cy = 340 + Math.cos(elapsed * 1.6) * 24;
+    const orb = ctx.createRadialGradient(cx, cy, 12, cx, cy, 150);
+    orb.addColorStop(0, "rgba(56,189,248,0.85)");
+    orb.addColorStop(0.5, "rgba(168,85,247,0.45)");
+    orb.addColorStop(1, "rgba(15,23,42,0)");
+    ctx.fillStyle = orb;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 150, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Waveform bars
+    for (let i = 0; i < 24; i++) {
+      const h = 18 + Math.abs(Math.sin(elapsed * 5 + i * 0.45)) * 70;
+      ctx.fillStyle = i % 2 === 0 ? "#38bdf8" : "#a855f7";
+      ctx.fillRect(72 + i * 17, 470 - h / 2, 9, h);
+    }
+
+    // Header badge
+    ctx.fillStyle = "rgba(56,189,248,0.18)";
+    ctx.fillRect(36, 48, 468, 52);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "bold 22px Segoe UI";
+    ctx.textAlign = "center";
+    ctx.fillText(`ULTRON STUDIO · ${scene.label} · ${currentData.meta.language}`, 270, 82);
+
+    // Captions card
+    ctx.fillStyle = "rgba(2,6,23,0.82)";
+    ctx.fillRect(34, 620, 472, 240);
+    ctx.strokeStyle = "rgba(56,189,248,0.5)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(34, 620, 472, 240);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "bold 28px Segoe UI";
+    wrapText(ctx, scene.narration, 270, 685, 420, 38);
+
+    // Progress bar
+    ctx.fillStyle = "rgba(148,163,184,0.25)";
+    ctx.fillRect(34, 905, 472, 10);
+    ctx.fillStyle = "#f59e0b";
+    ctx.fillRect(34, 905, 472 * (elapsed / 12), 10);
+
+    animFrame = requestAnimationFrame(drawFrame);
+  }
+
+  function playPreview() {
+    if (animFrame) cancelAnimationFrame(animFrame);
+    playStart = performance.now();
+    animFrame = requestAnimationFrame(drawFrame);
+  }
+
+  function speakPreview() {
+    if (!currentData || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(currentData.elevenlabs_payload.text);
+    u.lang = currentData.meta.language === "DE" ? "de-DE" : currentData.meta.language === "AR" ? "ar-SA" : "en-US";
+    window.speechSynthesis.speak(u);
+  }
+
+  function downloadFile(name, content, type) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type }));
+    a.download = name;
+    a.click();
+  }
+
+  function downloadSrt() {
+    if (currentData) downloadFile("captions.srt", currentData.srt, "text/plain;charset=utf-8");
+  }
+
+  function downloadJson() {
+    if (currentData) downloadFile("ultron_media_pipeline.json", JSON.stringify(currentData, null, 2), "application/json");
+  }
+
+  generate();
+</script>
+</body>
+</html>
