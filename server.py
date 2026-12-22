@@ -1,5 +1,5 @@
 """
-ULTRON AI Media & Voice Studio — Automated Short-Form Video & ElevenLabs Pipeline Demo.
+KORTEX AI Media & Voice Studio — Automated Short-Form Video & ElevenLabs Pipeline Demo.
 Zero external dependencies (Python 3.10+ stdlib). Generates multi-scene DE/EN/AR scripts,
 ElevenLabs Multilingual v2 payloads, Whisper-compatible SRT subtitles, and FFmpeg NVENC commands.
 """
@@ -132,7 +132,7 @@ class MediaStudioHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(html_bytes)
         elif path == "/api/health":
-            self._send_json(200, {"status": "ok", "service": "ULTRON AI Media & Voice Studio"})
+            self._send_json(200, {"status": "ok", "service": "KORTEX AI Media & Voice Studio"})
         else:
             self._send_json(404, {"error": "Not found"})
 
@@ -155,5 +155,5 @@ class MediaStudioHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    print(f"ULTRON AI Media & Voice Studio running at http://{HOST}:{PORT}/")
+    print(f"KORTEX AI Media & Voice Studio running at http://{HOST}:{PORT}/")
     ThreadingHTTPServer((HOST, PORT), MediaStudioHandler).serve_forever()

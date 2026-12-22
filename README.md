@@ -1,8 +1,8 @@
-# ULTRON AI Media & Voice Studio
+# KORTEX AI Media & Voice Studio
 
 Automated **9:16 Short-Form Video & ElevenLabs Voiceover Pipeline Studio** built in pure Python + HTML5 Canvas (zero external dependencies).
 
-![ULTRON AI Media & Voice Studio](studio_preview.png)
+![KORTEX AI Media & Voice Studio](studio_preview.png)
 
 ## Capabilities
 
@@ -28,5 +28,5 @@ python -m unittest test_studio.py -v
 ## Author
 
 **Mohamad Yamen Abdullah** — AI Solutions Engineer (`n8n`, `Python`, `Ollama`, `FFmpeg NVENC`, `ElevenLabs`) · Stuttgart, Germany  
-- Portfolio: https://lab-ultron.netlify.app/
+- Portfolio: https://lab-kortex.netlify.app/
 - LinkedIn: https://www.linkedin.com/in/mohamad-yamen-abdullah-393909370/

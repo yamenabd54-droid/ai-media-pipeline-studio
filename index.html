@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>ULTRON AI Media &amp; Voice Studio</title>
+<title>KORTEX AI Media &amp; Voice Studio</title>
 <style>
   :root {
     --bg: #070b14;
@@ -98,7 +98,7 @@
     <div class="brand">
       <div class="dot"></div>
       <div>
-        <h1>ULTRON AI Media &amp; Voice Studio</h1>
+        <h1>KORTEX AI Media &amp; Voice Studio</h1>
         <span>Automated 9:16 Video · ElevenLabs Multilingual v2 · Whisper SRT · FFmpeg NVENC</span>
       </div>
     </div>
@@ -275,7 +275,7 @@
     ctx.fillStyle = "#38bdf8";
     ctx.font = "bold 22px Segoe UI";
     ctx.textAlign = "center";
-    ctx.fillText(`ULTRON STUDIO · ${scene.label} · ${currentData.meta.language}`, 270, 82);
+    ctx.fillText(`KORTEX STUDIO · ${scene.label} · ${currentData.meta.language}`, 270, 82);
 
     // Captions card
     ctx.fillStyle = "rgba(2,6,23,0.82)";
@@ -322,7 +322,7 @@
   }
 
   function downloadJson() {
-    if (currentData) downloadFile("ultron_media_pipeline.json", JSON.stringify(currentData, null, 2), "application/json");
+    if (currentData) downloadFile("kortex_media_pipeline.json", JSON.stringify(currentData, null, 2), "application/json");
   }
 
   generate();
